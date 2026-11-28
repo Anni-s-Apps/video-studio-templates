@@ -3,509 +3,508 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Crazy Developer — Video Studio Templates & Style Picker</title>
+<title>The Crazy Developer — Pro Video Template Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Inter:wght@600;700&family=JetBrains+Mono:wght@700&family=Mukta:wght@700;800&family=Poppins:wght@800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Bebas+Neue&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@600;800&family=Mukta:wght@700;800&family=Playfair+Display:ital,wght@0,800;1,800&family=Poppins:wght@700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b1019;
-    --panel: #121a28;
-    --border: rgba(244, 239, 228, 0.12);
-    --text: #f4efe4;
-    --muted: rgba(244, 239, 228, 0.65);
+    --ui-bg: #090d14;
+    --ui-side: #0f1520;
+    --ui-card: #161f2e;
+    --ui-border: rgba(255,255,255,0.09);
+    --ui-text: #f4efe4;
+    --ui-muted: rgba(244,239,228,0.62);
     --cyan: #22d3ee;
     --lime: #c6ff3d;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', system-ui, sans-serif;
-    line-height: 1.5;
-  }
-  header {
-    padding: 24px 32px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .badge {
-    background: var(--lime);
-    color: #0b1019;
-    font-family: 'Archivo', sans-serif;
-    font-weight: 800;
-    font-size: 12px;
-    padding: 4px 10px;
-    letter-spacing: 1px;
-  }
-  h1 {
-    margin: 0;
-    font-family: 'Archivo', sans-serif;
-    font-size: 22px;
-    letter-spacing: -0.4px;
-  }
-  .subtitle {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .layout {
+  html, body { height: 100%; margin: 0; background: var(--ui-bg); color: var(--ui-text); font-family: 'Inter', system-ui, sans-serif; }
+
+  .app {
     display: grid;
-    grid-template-columns: 1fr 440px;
-    gap: 28px;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 28px 32px 64px;
+    grid-template-columns: 380px 1fr;
+    height: 100vh;
+    overflow: hidden;
   }
-  @media (max-width: 1024px) {
-    .layout { grid-template-columns: 1fr; }
-  }
-  .section {
-    margin-bottom: 28px;
-  }
-  .section-title {
-    font-family: 'Archivo', sans-serif;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    color: var(--cyan);
-    margin: 0 0 12px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 12px;
-  }
-  .card {
-    background: var(--panel);
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-    text-align: left;
-    color: inherit;
-    font: inherit;
-  }
-  .card:hover { transform: translateY(-2px); border-color: rgba(34, 211, 238, 0.5); }
-  .card.active { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-  .card-name {
-    font-family: 'Archivo', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-  }
-  .card-id {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--cyan);
-    background: rgba(34, 211, 238, 0.1);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-  .card-desc {
-    font-size: 12px;
-    color: var(--muted);
-    margin: 0;
-  }
-  .swatches {
-    display: flex;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .swatch {
-    width: 22px;
-    height: 22px;
-    border-radius: 5px;
-    border: 1px solid rgba(255,255,255,0.2);
+  @media (max-width: 960px) {
+    .app { grid-template-columns: 1fr; height: auto; overflow: auto; }
   }
 
-  /* Preview Stage */
-  .preview-wrap {
-    position: sticky;
-    top: 24px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+  /* LEFT SIDEBAR */
+  .sidebar {
+    background: var(--ui-side);
+    border-right: 1px solid var(--ui-border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
   }
-  .preview-controls {
+  @media (max-width: 960px) { .sidebar { height: auto; } }
+  .side-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ui-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .side-header h1 { margin: 0; font-family: 'Archivo', sans-serif; font-size: 16px; letter-spacing: -0.3px; }
+  .side-badge { background: var(--lime); color: #090d14; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: 1px; }
+
+  .side-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--ui-border);
+    background: rgba(0,0,0,0.2);
+  }
+  .tab-btn {
+    background: none; border: none; color: var(--ui-muted); padding: 11px 6px;
+    font-size: 11px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); background: rgba(34,211,238,0.06); }
+
+  .side-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px 24px;
+  }
+  .side-scroll::-webkit-scrollbar { width: 6px; }
+  .side-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 3px; }
+
+  .opt-card {
+    width: 100%;
+    text-align: left;
+    background: var(--ui-card);
+    border: 1.5px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    color: var(--ui-text);
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+    display: block;
+  }
+  .opt-card:hover { border-color: rgba(34,211,238,0.45); transform: translateX(2px); }
+  .opt-card.active { border-color: var(--lime); background: rgba(198,255,61,0.06); }
+  .opt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .opt-name { font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 800; }
+  .opt-id { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--cyan); background: rgba(34,211,238,0.12); padding: 2px 6px; border-radius: 4px; }
+  .opt-desc { margin: 0; font-size: 11.5px; color: var(--ui-muted); line-height: 1.4; }
+  .swatches { display: flex; gap: 5px; margin-top: 8px; }
+  .sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+
+  .side-footer {
+    padding: 14px 16px;
+    border-top: 1px solid var(--ui-border);
+    background: #0b1019;
+  }
+  .preset-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--cyan);
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--ui-border);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    word-break: break-word;
+  }
+  .copy-btn {
+    width: 100%; background: var(--lime); color: #090d14; border: none; border-radius: 8px;
+    padding: 11px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(1.07); }
+
+  /* RIGHT LIVE STAGE */
+  .main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 35%, #151e2e 0%, #070a10 100%);
+  }
+  .topbar {
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--ui-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    gap: 8px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
-  .pill-btn {
-    background: rgba(255,255,255,0.07);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+  .btn-group { display: flex; gap: 6px; align-items: center; }
+  .pill {
+    background: rgba(255,255,255,0.07); color: var(--ui-text); border: 1px solid var(--ui-border);
+    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .pill-btn.active {
-    background: var(--cyan);
-    color: #0b1019;
-    border-color: var(--cyan);
-  }
-  .stage-box {
+  .pill.active { background: var(--cyan); color: #090d14; border-color: var(--cyan); }
+
+  .stage-area {
+    flex: 1;
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: #05080f;
-    border-radius: 10px;
-    padding: 16px;
-    min-height: 460px;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
   }
   .stage {
     position: relative;
     overflow: hidden;
-    transition: all 0.25s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 24px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    padding: 26px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+    transition: width 0.25s ease, height 0.25s ease;
   }
-  .stage.ratio-9-16 { width: 270px; height: 480px; }
-  .stage.ratio-16-9 { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+  .stage.ratio-9-16 { width: 340px; height: 604px; border-radius: 18px; }
+  .stage.ratio-16-9 { width: min(860px, 100%); aspect-ratio: 16/9; height: auto; border-radius: 12px; }
 
+  /* Animations */
+  @keyframes popIn { 0% { opacity:0; transform: scale(0.84) translateY(16px); } 100% { opacity:1; transform: scale(1) translateY(0); } }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes pulseGlow { 0%,100% { opacity:0.55; } 50% { opacity:1; } }
+  @keyframes scanMove { 0% { transform: translateY(-100%); } 100% { transform: translateY(600%); } }
+  @keyframes marq { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .anim-pop { animation: popIn 0.45s cubic-bezier(.16,1,.3,1) both; }
+  .anim-float { animation: floatY 3.2s ease-in-out infinite; }
+
+  /* Template-specific stage worlds */
+  .tpl-bg-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(128,128,128,0.08) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(128,128,128,0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
   .stage-hud {
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    opacity: 0.6;
-    font-family: 'Inter', sans-serif;
+    position: relative; z-index: 2; display: flex; justify-content: space-between;
+    font-size: 9.5px; letter-spacing: 1.8px; font-weight: 700; opacity: 0.65;
   }
-  .stage-card {
-    padding: 18px;
-    transition: all 0.25s ease;
-    animation: floatBob 3s ease-in-out infinite;
-  }
-  @keyframes floatBob {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
-  }
-  .stage-kicker {
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-    font-family: 'Inter', sans-serif;
-  }
-  .stage-title {
-    margin: 0 0 10px;
-    font-size: 28px;
-    line-height: 1.05;
-  }
-  .stage-sticker {
-    display: inline-block;
-    padding: 6px 12px;
-    font-size: 13px;
-    font-weight: 800;
-    transform: rotate(-2deg);
-  }
-  .caption-zone {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 54px;
-  }
-  .caption-box {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    padding: 8px 14px;
-    font-family: 'Mukta', sans-serif;
-    font-weight: 800;
-    font-size: 17px;
-  }
-  .cap-word {
-    transition: transform 0.12s ease, color 0.12s ease, background 0.12s ease;
-    padding: 1px 4px;
-    border-radius: 4px;
-  }
-  .copy-box {
-    margin-top: 14px;
-    background: #070b12;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--cyan);
-    word-break: break-all;
-  }
-  .copy-btn {
-    width: 100%;
-    margin-top: 10px;
-    background: var(--lime);
-    color: #0b1019;
-    border: none;
-    padding: 11px;
-    border-radius: 8px;
-    font-family: 'Archivo', sans-serif;
-    font-weight: 800;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .copy-btn:hover { filter: brightness(1.06); }
+  .stage-center { position: relative; z-index: 2; my: auto; }
+  .cap-wrap { position: relative; z-index: 3; display: flex; justify-content: center; min-height: 64px; align-items: center; }
+  .cap-inner { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; padding: 8px 14px; transition: all 0.15s; }
+  .cap-w { padding: 1px 5px; border-radius: 4px; transition: transform 0.1s, color 0.1s, background 0.1s; display: inline-block; }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="brand">
-    <span class="badge">VIDEO STUDIO</span>
-    <div>
-      <h1>Template &amp; Style Picker</h1>
-      <p class="subtitle">Pick your Theme, Caption Style, Font &amp; Card look — then paste the preset into <code>/grill-me</code></p>
-    </div>
-  </div>
-  <div>
-    <a href="https://github.com/Anni-s-Apps/Video-Studio" target="_blank" style="color:var(--cyan);font-size:13px;font-weight:700;text-decoration:none;">GitHub Repo ↗</a>
-  </div>
-</header>
-
-<div class="layout">
-  <div class="controls">
-    <div class="section">
-      <h2 class="section-title">01 / Theme Mode (Locked Throughout Video)</h2>
-      <div class="grid" id="themes-grid"></div>
-    </div>
-
-    <div class="section">
-      <h2 class="section-title">02 / Live Caption Style</h2>
-      <div class="grid" id="captions-grid"></div>
-    </div>
-
-    <div class="section">
-      <h2 class="section-title">03 / Font Pairing</h2>
-      <div class="grid" id="fonts-grid"></div>
-    </div>
-
-    <div class="section">
-      <h2 class="section-title">04 / Card &amp; Border Style</h2>
-      <div class="grid" id="cards-grid"></div>
-    </div>
-  </div>
-
-  <div class="preview">
-    <div class="preview-wrap">
-      <div class="preview-controls">
-        <div style="display:flex;gap:6px;">
-          <button class="pill-btn active" id="btn-916" onclick="setRatio('9:16')">9:16 Shorts</button>
-          <button class="pill-btn" id="btn-169" onclick="setRatio('16:9')">16:9 YouTube</button>
-        </div>
-        <button class="pill-btn" onclick="replayCaption()">↻ Replay Words</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-header">
+      <div>
+        <h1>VIDEO STUDIO</h1>
+        <div style="font-size:11px;color:var(--ui-muted)">Pick a world, caption &amp; font</div>
       </div>
+      <span class="side-badge">10 TEMPLATES</span>
+    </div>
 
-      <div class="stage-box">
-        <div class="stage ratio-9-16" id="stage">
-          <div class="stage-hud">
-            <span>THE CRAZY DEVELOPER</span>
-            <span>ANIPLIX.IN</span>
-          </div>
+    <div class="side-tabs">
+      <button class="tab-btn active" onclick="setTab('templates', this)">Templates</button>
+      <button class="tab-btn" onclick="setTab('captions', this)">Captions</button>
+      <button class="tab-btn" onclick="setTab('fonts', this)">Fonts</button>
+      <button class="tab-btn" onclick="setTab('pace', this)">Motion</button>
+    </div>
 
-          <div class="stage-card" id="stage-card">
-            <div class="stage-kicker" id="stage-kicker">SUPER APP BUILD LOG</div>
-            <h2 class="stage-title" id="stage-title">EK APP.<br>SAB KUCH.</h2>
-            <span class="stage-sticker" id="stage-sticker">मैं अन्नी • ANNI</span>
-          </div>
+    <div class="side-scroll" id="side-list"></div>
 
-          <div class="caption-zone">
-            <div class="caption-box" id="caption-box"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="copy-box" id="preset-output"></div>
+    <div class="side-footer">
+      <div class="preset-code" id="preset-code"></div>
       <button class="copy-btn" id="copy-btn" onclick="copyPreset()">Copy Preset for AI /grill-me</button>
     </div>
-  </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="btn-group">
+        <button class="pill active" id="r-916" onclick="setRatio('9:16')">9:16 Shorts / Reels</button>
+        <button class="pill" id="r-169" onclick="setRatio('16:9')">16:9 YouTube</button>
+      </div>
+      <div class="btn-group">
+        <button class="pill" onclick="replayScene()">↻ Replay Animation</button>
+        <a href="https://github.com/Anni-s-Apps/Video-Studio" target="_blank" class="pill" style="text-decoration:none;">Repo ↗</a>
+      </div>
+    </div>
+
+    <div class="stage-area">
+      <div class="stage ratio-9-16" id="stage"></div>
+    </div>
+  </main>
 </div>
 
 <script>
-  const THEMES = [
-    { id: 'warm-cream', name: 'Warm Cream', desc: 'Editorial cream paper with navy, cyan & lime cards', bg: '#f4efe4', fg: '#0b1019', cardBg: '#0b1019', cardFg: '#f4efe4', acc1: '#22d3ee', acc2: '#c6ff3d' },
-    { id: 'dark-navy', name: 'Dark Navy', desc: 'Deep navy canvas with cream, cyan & lime pop', bg: '#0b1019', fg: '#f4efe4', cardBg: '#f4efe4', cardFg: '#0b1019', acc1: '#22d3ee', acc2: '#c6ff3d' },
-    { id: 'midnight-violet', name: 'Midnight Violet', desc: 'Deep purple tech vibe with neon pink & cyan', bg: '#120b1e', fg: '#f8f5ff', cardBg: '#1e1433', cardFg: '#ffffff', acc1: '#ff4ecd', acc2: '#22d3ee' },
-    { id: 'pitch-black', name: 'AMOLED Black', desc: 'Pure black contrast with acid lime & white', bg: '#050505', fg: '#ffffff', cardBg: '#141414', cardFg: '#ffffff', acc1: '#c6ff3d', acc2: '#22d3ee' },
-    { id: 'clean-white', name: 'Studio White', desc: 'Crisp minimal white with cobalt blue & ink', bg: '#ffffff', fg: '#0b1019', cardBg: '#0b1019', cardFg: '#ffffff', acc1: '#3b82f6', acc2: '#c6ff3d' },
+  const TEMPLATES = [
+    { id: 'paper-craft', name: 'Paper-Cut Editorial', desc: 'Warm cream paper, torn edges, cyan/lime offset backing', colors: ['#f4efe4','#0b1019','#22d3ee','#c6ff3d'] },
+    { id: 'apple-keynote', name: 'Apple Keynote SaaS', desc: 'Sleek dark obsidian, radial silver glow, floating UI device', colors: ['#07090e','#141923','#ffffff','#3b82f6'] },
+    { id: 'cyber-hud', name: 'Cyberpunk Anime HUD', desc: 'Neon cyan/magenta targeting reticles, scanlines & glitch tags', colors: ['#080514','#140b2e','#00f5d4','#ff2a85'] },
+    { id: 'iman-luxury', name: 'Dark Luxury Documentary', desc: 'Moody charcoal, champagne gold accents, serif + bold contrast', colors: ['#0d0d0d','#1a1814','#e6c67c','#ffffff'] },
+    { id: 'ali-abdaal', name: 'Creator Whiteboard', desc: 'Warm desk grid, sticky notes, hand-drawn marker highlights', colors: ['#fbf7ef','#ffffff','#facc15','#2563eb'] },
+    { id: 'retro-os95', name: 'Retro OS Window 95', desc: 'Classic 90s desktop window bars, pixel bevels & dialog popups', colors: ['#008080','#c0c0c0','#000080','#ffffff'] },
+    { id: 'terminal-dev', name: 'IDE / Code Terminal', desc: 'VS Code dark editor, live syntax lines, glowing green cursor', colors: ['#0d1117','#161b22','#3fb950','#58a6ff'] },
+    { id: 'newspaper-doc', name: 'Vox Newspaper Collage', desc: 'Vintage newsprint, bold red headline tape & ink cutout', colors: ['#ede6d6','#111111','#e11d48','#fde047'] },
+    { id: 'bento-3d', name: '3D Glass Bento Grid', desc: 'Multi-tile frosted glass dashboard with vibrant gradients', colors: ['#0f172a','#1e293b','#38bdf8','#a855f7'] },
+    { id: 'y2k-chrome', name: 'Y2K Acid Streetwear', desc: 'Electric cobalt + acid lime, tilted marquee & brutalist badges', colors: ['#1118ff','#0b1019','#c6ff3d','#ffffff'] },
   ];
 
   const CAPTIONS = [
-    { id: 'paper-pill', name: 'Paper Pill', desc: 'Dark pill with active word in bright accent' },
-    { id: 'karaoke-glow', name: 'Karaoke Glow', desc: 'Floating bold words with glowing active highlight' },
-    { id: 'box-pop', name: 'Box Pop', desc: 'Solid neon box snaps behind active spoken word' },
-    { id: 'typewriter-bar', name: 'Code Terminal', desc: 'Monospace dev bar with blinking cursor' },
-    { id: 'kinetic-big', name: 'Kinetic Punch', desc: 'Big high-impact Reels words with bounce' },
+    { id: 'paper-pill', name: 'Paper Pill', desc: 'Solid dark/accent pill with active word highlight' },
+    { id: 'hormozi-bounce', name: 'Hormozi Punch', desc: 'Giant 2-3 word center punch with neon active pop' },
+    { id: 'karaoke-glow', name: 'Karaoke Neon Glow', desc: 'Floating bold words with glowing active aura' },
+    { id: 'box-pop', name: 'Neon Box Snap', desc: 'Colored highlight box snaps behind active spoken word' },
+    { id: 'typewriter-bar', name: 'Terminal Typewriter', desc: 'Monospace dev bar with blinking underscore cursor' },
+    { id: 'netflix-clean', name: 'Cinema Subtitle', desc: 'Clean translucent dark bar for long-form YouTube' },
+    { id: 'kinetic-big', name: 'Kinetic Bounce', desc: 'Elastic scale-up on every spoken word' },
+    { id: 'off', name: 'No Captions', desc: 'Clean full-bleed visuals with headline text only' },
   ];
 
   const FONTS = [
-    { id: 'archivo-mukta', name: 'Archivo + Mukta', desc: 'Signature bold editorial + Devanagari', display: "'Archivo', sans-serif", body: "'Mukta', sans-serif" },
-    { id: 'anton-inter', name: 'Anton Poster', desc: 'Tall condensed YouTube poster impact', display: "'Anton', sans-serif", body: "'Mukta', sans-serif" },
-    { id: 'space-mono', name: 'Dev Mono', desc: 'Space Grotesk + JetBrains Mono tech look', display: "'Space Grotesk', sans-serif", body: "'JetBrains Mono', monospace" },
-    { id: 'poppins-clean', name: 'Poppins Modern', desc: 'Rounded friendly creator aesthetic', display: "'Poppins', sans-serif", body: "'Mukta', sans-serif" },
+    { id: 'archivo-mukta', name: 'Archivo + Mukta', desc: 'Bold geometric display + crisp Hindi', disp: "'Archivo', sans-serif", body: "'Mukta', sans-serif" },
+    { id: 'anton-inter', name: 'Anton Poster', desc: 'Tall condensed YouTube thumbnail impact', disp: "'Anton', sans-serif", body: "'Mukta', sans-serif" },
+    { id: 'playfair-editorial', name: 'Playfair Luxury', desc: 'High-contrast serif + modern sans', disp: "'Playfair Display', serif", body: "'Inter', sans-serif" },
+    { id: 'space-mono', name: 'Dev Tech Mono', desc: 'Space Grotesk + JetBrains Mono', disp: "'Space Grotesk', sans-serif", body: "'JetBrains Mono', monospace" },
+    { id: 'bebas-bold', name: 'Bebas Street', desc: 'Ultra-tall punchy all-caps headlines', disp: "'Bebas Neue', sans-serif", body: "'Mukta', sans-serif" },
+    { id: 'poppins-clean', name: 'Poppins Creator', desc: 'Friendly rounded modern creator font', disp: "'Poppins', sans-serif", body: "'Mukta', sans-serif" },
   ];
 
-  const CARDS = [
-    { id: 'torn-paper', name: 'Torn Paper', desc: 'Offset cyan/lime backing & hard shadow' },
-    { id: 'neo-brutal', name: 'Neo Brutal', desc: 'Thick solid border + crisp 8px offset block' },
-    { id: 'glass-card', name: 'Frosted Glass', desc: 'Translucent blur panel + 1px hairline' },
-    { id: 'minimal-line', name: 'Editorial Grid', desc: 'Clean flat card with sharp 2px accent bar' },
+  const PACES = [
+    { id: 'hyper-reels', name: 'Hyper Reels (Fast)', desc: '0.3s snappy pops, high energy cuts every 1-2s' },
+    { id: 'snappy-youtube', name: 'Snappy YouTube', desc: 'Balanced 2-4s beats with smooth spring motion' },
+    { id: 'chill-story', name: 'Chill Storytelling', desc: 'Smooth cinematic eases & calm breathing room' },
   ];
 
-  let state = { theme: 'warm-cream', caption: 'paper-pill', font: 'archivo-mukta', card: 'torn-paper', ratio: '9:16' };
-  const SAMPLE_WORDS = ['एक', 'ही', 'App', 'में', 'सब', 'कुछ', 'मिलेगा!'];
-  let wordIdx = 0;
+  let state = { tab: 'templates', template: 'paper-craft', caption: 'paper-pill', font: 'archivo-mukta', pace: 'hyper-reels', ratio: '9:16' };
+  const WORDS = ['एक', 'ही', 'App', 'में', 'सब', 'कुछ', 'मिलेगा!'];
+  let wIdx = 0;
 
-  function renderGrid(elId, items, key, extraFn) {
-    const el = document.getElementById(elId);
-    el.innerHTML = items.map(it => `
-      <button class="card ${state[key] === it.id ? 'active' : ''}" onclick="pick('${key}','${it.id}')">
-        <div class="card-head">
-          <span class="card-name">${it.name}</span>
-          <span class="card-id">${it.id}</span>
-        </div>
-        <p class="card-desc">${it.desc}</p>
-        ${extraFn ? extraFn(it) : ''}
-      </button>
-    `).join('');
+  function setTab(t, btn) {
+    state.tab = t;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSidebar();
   }
 
-  function pick(key, val) {
-    state[key] = val;
-    renderAll();
+  function pick(k, v) {
+    state[k] = v;
+    renderSidebar();
+    renderStage();
+    updatePresetText();
   }
 
   function setRatio(r) {
     state.ratio = r;
-    document.getElementById('btn-916').classList.toggle('active', r === '9:16');
-    document.getElementById('btn-169').classList.toggle('active', r === '16:9');
+    document.getElementById('r-916').classList.toggle('active', r === '9:16');
+    document.getElementById('r-169').classList.toggle('active', r === '16:9');
     const st = document.getElementById('stage');
     st.className = 'stage ' + (r === '9:16' ? 'ratio-9-16' : 'ratio-16-9');
+    updatePresetText();
   }
 
-  function replayCaption() {
-    wordIdx = 0;
-    updateCaptionDOM();
+  function renderSidebar() {
+    const el = document.getElementById('side-list');
+    let list = [], key = '';
+    if (state.tab === 'templates') { list = TEMPLATES; key = 'template'; }
+    else if (state.tab === 'captions') { list = CAPTIONS; key = 'caption'; }
+    else if (state.tab === 'fonts') { list = FONTS; key = 'font'; }
+    else { list = PACES; key = 'pace'; }
+
+    el.innerHTML = list.map(it => `
+      <button class="opt-card ${state[key] === it.id ? 'active' : ''}" onclick="pick('${key}','${it.id}')">
+        <div class="opt-top">
+          <span class="opt-name">${it.name}</span>
+          <span class="opt-id">${it.id}</span>
+        </div>
+        <p class="opt-desc">${it.desc}</p>
+        ${it.colors ? `<div class="swatches">${it.colors.map(c => `<span class="sw" style="background:${c}"></span>`).join('')}</div>` : ''}
+      </button>
+    `).join('');
   }
 
-  function updateCaptionDOM() {
-    const th = THEMES.find(x => x.id === state.theme);
+  function renderStage() {
+    const st = document.getElementById('stage');
     const fn = FONTS.find(x => x.id === state.font);
-    const box = document.getElementById('caption-box');
-    const cStyle = state.caption;
+    const t = state.template;
 
-    box.style.background = cStyle === 'paper-pill' ? th.cardBg :
-      cStyle === 'typewriter-bar' ? '#070b12' : 'transparent';
-    box.style.border = cStyle === 'typewriter-bar' ? `1px solid ${th.acc1}` : 'none';
-    box.style.boxShadow = cStyle === 'paper-pill' ? `5px 5px 0 ${th.acc2}` : 'none';
-    box.style.borderRadius = cStyle === 'paper-pill' ? '4px' : '8px';
-    box.style.fontFamily = cStyle === 'typewriter-bar' ? "'JetBrains Mono', monospace" : fn.body;
-    box.style.fontSize = cStyle === 'kinetic-big' ? '22px' : '16px';
+    let bg = '', hudCol = '#fff', bodyHtml = '';
 
-    box.innerHTML = SAMPLE_WORDS.map((w, i) => {
-      const active = i === wordIdx;
-      let style = '';
-      if (cStyle === 'paper-pill') {
-        style = `color:${active ? th.acc2 : th.cardFg};transform:${active ? 'scale(1.12)' : 'scale(1)'}`;
-      } else if (cStyle === 'karaoke-glow') {
-        style = `color:${active ? th.acc2 : th.fg};text-shadow:${active ? `0 0 12px ${th.acc2}` : '0 2px 6px rgba(0,0,0,0.45)'};transform:${active ? 'scale(1.14)' : 'scale(1)'}`;
-      } else if (cStyle === 'box-pop') {
-        style = active
-          ? `background:${th.acc2};color:#0b1019;transform:scale(1.1)`
-          : `color:${th.fg}`;
-      } else if (cStyle === 'typewriter-bar') {
-        style = `color:${i <= wordIdx ? th.acc1 : 'rgba(255,255,255,0.25)'}`;
-      } else if (cStyle === 'kinetic-big') {
-        style = `color:${active ? th.acc1 : th.fg};transform:${active ? 'translateY(-4px) scale(1.18)' : 'scale(0.95)'}`;
-      }
-      return `<span class="cap-word" style="${style}">${w}</span>`;
-    }).join('') + (cStyle === 'typewriter-bar' ? `<span style="color:${th.acc2}">_</span>` : '');
+    if (t === 'paper-craft') {
+      bg = '#f4efe4'; hudCol = '#0b1019';
+      bodyHtml = `
+        <div class="tpl-bg-grid"></div>
+        <div class="anim-pop anim-float" style="background:#0b1019;color:#f4efe4;padding:22px;box-shadow:8px 8px 0 #22d3ee,15px 15px 0 #c6ff3d;border-radius:2px;">
+          <div style="font-size:10px;letter-spacing:2px;color:#22d3ee;margin-bottom:6px;">01 / PAPER-CUT</div>
+          <div style="font-family:${fn.disp};font-size:32px;line-height:1.05;margin-bottom:12px;">EK APP.<br>SAB KUCH.</div>
+          <span style="display:inline-block;background:#c6ff3d;color:#0b1019;padding:5px 12px;font-family:${fn.body};font-weight:800;font-size:13px;transform:rotate(-2deg);">मैं अन्नी • ANIPLIX</span>
+        </div>`;
+    } else if (t === 'apple-keynote') {
+      bg = 'radial-gradient(circle at 50% 35%, #1d263b 0%, #07090e 75%)'; hudCol = '#e2e8f0';
+      bodyHtml = `
+        <div class="anim-pop" style="text-align:center;">
+          <div style="font-size:10px;letter-spacing:3px;color:#60a5fa;margin-bottom:8px;">INTRODUCING</div>
+          <div style="font-family:${fn.disp};font-size:38px;line-height:1;background:linear-gradient(180deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;">ANIPLIX 2.0</div>
+          <div class="anim-float" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:18px;padding:16px;backdrop-filter:blur(12px);">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:8px;"><span>ANIME • MUSIC</span><span style="color:#60a5fa;">LIVE</span></div>
+            <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;"><div style="width:72%;height:100%;background:linear-gradient(90deg,#3b82f6,#22d3ee);"></div></div>
+          </div>
+        </div>`;
+    } else if (t === 'cyber-hud') {
+      bg = '#080514'; hudCol = '#00f5d4';
+      bodyHtml = `
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,245,212,0.04) 0 1px,transparent 1px 4px);pointer-events:none;"></div>
+        <div class="anim-pop" style="border:1.5px solid #00f5d4;padding:18px;background:rgba(20,11,46,0.85);position:relative;box-shadow:0 0 24px rgba(0,245,212,0.2);">
+          <div style="position:absolute;top:-8px;left:12px;background:#ff2a85;color:#fff;font-size:9px;font-weight:800;padding:2px 8px;letter-spacing:2px;">SYS.ONLINE // 2026</div>
+          <div style="font-family:${fn.disp};font-size:34px;color:#fff;text-shadow:2px 0 #ff2a85,-2px 0 #00f5d4;line-height:1.05;margin:8px 0;">NEON<br>BUILD LOG</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <span style="border:1px solid #00f5d4;color:#00f5d4;font-size:10px;padding:3px 8px;">ANIME_01</span>
+            <span style="border:1px solid #ff2a85;color:#ff2a85;font-size:10px;padding:3px 8px;">X-AUDIO</span>
+          </div>
+        </div>`;
+    } else if (t === 'iman-luxury') {
+      bg = 'radial-gradient(circle at 50% 20%, #241f16 0%, #0a0a0a 80%)'; hudCol = '#e6c67c';
+      bodyHtml = `
+        <div class="anim-pop" style="border-top:1px solid rgba(230,198,124,0.4);border-bottom:1px solid rgba(230,198,124,0.4);padding:24px 8px;text-align:center;">
+          <div style="font-size:9.5px;letter-spacing:4px;color:#e6c67c;margin-bottom:10px;">CHAPTER ONE</div>
+          <div style="font-family:${fn.disp};font-size:34px;color:#fff;line-height:1.1;margin-bottom:10px;">THE SILENT<br><span style="color:#e6c67c;font-style:italic;">BUILDER</span></div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6);">No funding. Just code &amp; obsession.</div>
+        </div>`;
+    } else if (t === 'ali-abdaal') {
+      bg = '#fbf7ef'; hudCol = '#1e293b';
+      bodyHtml = `
+        <div class="tpl-bg-grid"></div>
+        <div class="anim-pop anim-float" style="background:#fff;border:2px solid #1e293b;border-radius:14px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+          <div style="display:inline-block;background:#fef08a;color:#1e293b;font-weight:800;font-size:11px;padding:3px 8px;border-radius:4px;margin-bottom:8px;">💡 IDEA #01</div>
+          <div style="font-family:${fn.disp};font-size:28px;color:#0f172a;line-height:1.1;margin-bottom:10px;">Why 6 Apps<br>When <span style="background:#bfdbfe;padding:0 6px;border-radius:4px;">1 Works?</span></div>
+          <div style="font-size:11.5px;color:#475569;">✓ Save ₹600/mo • ✓ Zero switching</div>
+        </div>`;
+    } else if (t === 'retro-os95') {
+      bg = '#008080'; hudCol = '#ffffff';
+      bodyHtml = `
+        <div class="anim-pop" style="background:#c0c0c0;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #404040;border-bottom:2px solid #404040;padding:3px;">
+          <div style="background:#000080;color:#fff;padding:4px 8px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;">
+            <span>ANIPLIX.EXE</span><span>[X]</span>
+          </div>
+          <div style="padding:16px;color:#000;text-align:center;">
+            <div style="font-family:${fn.disp};font-size:26px;margin-bottom:10px;">SUPER APP<br>READY!</div>
+            <div style="display:inline-block;background:#c0c0c0;border:2px outset #fff;padding:5px 14px;font-size:11px;font-weight:800;">OK — RUN</div>
+          </div>
+        </div>`;
+    } else if (t === 'terminal-dev') {
+      bg = '#0d1117'; hudCol = '#58a6ff';
+      bodyHtml = `
+        <div class="anim-pop" style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;">
+          <div style="display:flex;gap:6px;margin-bottom:12px;">
+            <span style="width:9px;height:9px;border-radius:50%;background:#ff5f56;"></span>
+            <span style="width:9px;height:9px;border-radius:50%;background:#ffbd2e;"></span>
+            <span style="width:9px;height:9px;border-radius:50%;background:#27c93f;"></span>
+          </div>
+          <div style="font-size:11px;color:#8b949e;">$ flutter run --release</div>
+          <div style="font-size:13px;color:#3fb950;font-weight:800;margin:8px 0;">✓ Built aniplix.apk</div>
+          <div style="font-size:11px;color:#e6edf3;">const price = <span style="color:#79c0ff;">"₹59/mo"</span>;</div>
+          <div style="font-size:11px;color:#e6edf3;">const code = <span style="color:#a5d6ff;">"ANIPLIX"</span>;</div>
+        </div>`;
+    } else if (t === 'newspaper-doc') {
+      bg = '#ede6d6'; hudCol = '#111111';
+      bodyHtml = `
+        <div class="anim-pop" style="border-top:3px solid #111;border-bottom:3px solid #111;padding:14px 0;color:#111;">
+          <div style="font-size:9px;letter-spacing:2px;font-weight:800;border-bottom:1px solid #111;padding-bottom:4px;margin-bottom:8px;">DAILY BUILD CHRONICLE • VOL. 01</div>
+          <div style="font-family:${fn.disp};font-size:30px;line-height:1.02;margin-bottom:10px;">INDIA'S INDIE<br><span style="background:#fde047;padding:0 4px;">SUPER APP</span></div>
+          <div style="background:#e11d48;color:#fff;display:inline-block;padding:4px 10px;font-size:11px;font-weight:800;transform:rotate(-1.5deg);">BREAKING: ₹59/MONTH</div>
+        </div>`;
+    } else if (t === 'bento-3d') {
+      bg = 'linear-gradient(135deg,#0f172a,#1e1b4b)'; hudCol = '#cbd5e1';
+      bodyHtml = `
+        <div class="anim-pop" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="grid-column:span 2;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:14px;">
+            <div style="font-size:9px;color:#38bdf8;letter-spacing:1.5px;">ANIPLIX</div>
+            <div style="font-family:${fn.disp};font-size:24px;color:#fff;">ALL IN ONE</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#06b6d4,#3b82f6);border-radius:12px;padding:12px;color:#fff;">
+            <div style="font-weight:800;font-size:13px;">ANIME</div><div style="font-size:10px;opacity:0.85;">Live Now</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#a855f7,#ec4899);border-radius:12px;padding:12px;color:#fff;">
+            <div style="font-weight:800;font-size:13px;">MUSIC</div><div style="font-size:10px;opacity:0.85;">X-Audio</div>
+          </div>
+        </div>`;
+    } else if (t === 'y2k-chrome') {
+      bg = '#1118ff'; hudCol = '#c6ff3d';
+      bodyHtml = `
+        <div class="anim-pop" style="text-align:center;">
+          <div style="background:#c6ff3d;color:#0b1019;font-weight:800;font-size:10px;padding:4px;margin-bottom:12px;transform:rotate(-2deg);letter-spacing:2px;">★ CRAZY DEVELOPER ★ CRAZY DEVELOPER ★</div>
+          <div style="font-family:${fn.disp};font-size:38px;color:#fff;line-height:0.95;text-shadow:4px 4px 0 #0b1019;margin-bottom:12px;">PAGAL<br>HOON MAIN</div>
+          <span style="border:2px solid #fff;color:#fff;padding:4px 14px;border-radius:99px;font-size:11px;font-weight:800;">ANIPLIX.IN</span>
+        </div>`;
+    }
+
+    st.style.background = bg;
+    st.style.color = hudCol;
+    st.innerHTML = `
+      <div class="stage-hud"><span>THE CRAZY DEVELOPER</span><span>ANIPLIX.IN</span></div>
+      <div class="stage-center">${bodyHtml}</div>
+      <div class="cap-wrap"><div class="cap-inner" id="cap-inner"></div></div>
+    `;
+    renderCaptions();
   }
 
-  function renderAll() {
-    renderGrid('themes-grid', THEMES, 'theme', t => `
-      <div class="swatches">
-        <span class="swatch" style="background:${t.bg}"></span>
-        <span class="swatch" style="background:${t.cardBg}"></span>
-        <span class="swatch" style="background:${t.acc1}"></span>
-        <span class="swatch" style="background:${t.acc2}"></span>
-      </div>
-    `);
-    renderGrid('captions-grid', CAPTIONS, 'caption');
-    renderGrid('fonts-grid', FONTS, 'font');
-    renderGrid('cards-grid', CARDS, 'card');
-
-    const th = THEMES.find(x => x.id === state.theme);
+  function renderCaptions() {
+    const box = document.getElementById('cap-inner');
+    if (!box) return;
+    const cs = state.caption;
+    if (cs === 'off') { box.innerHTML = ''; return; }
     const fn = FONTS.find(x => x.id === state.font);
-    const stage = document.getElementById('stage');
-    const card = document.getElementById('stage-card');
-    const kicker = document.getElementById('stage-kicker');
-    const title = document.getElementById('stage-title');
-    const sticker = document.getElementById('stage-sticker');
+    const tpl = TEMPLATES.find(x => x.id === state.template);
+    const acc = tpl.colors[2];
+    const acc2 = tpl.colors[3];
 
-    stage.style.background = th.bg;
-    stage.style.color = th.fg;
+    box.style.background = cs === 'paper-pill' ? '#0b1019' :
+      cs === 'typewriter-bar' ? '#0d1117' :
+      cs === 'netflix-clean' ? 'rgba(0,0,0,0.72)' : 'transparent';
+    box.style.borderRadius = cs === 'paper-pill' ? '4px' : '8px';
+    box.style.boxShadow = cs === 'paper-pill' ? `4px 4px 0 ${acc2}` : 'none';
+    box.style.border = cs === 'typewriter-bar' ? `1px solid ${acc}` : 'none';
+    box.style.fontFamily = cs === 'typewriter-bar' ? "'JetBrains Mono', monospace" : fn.body;
+    box.style.fontSize = (cs === 'hormozi-bounce' || cs === 'kinetic-big') ? '21px' : '15px';
+    box.style.fontWeight = '800';
 
-    card.style.background = state.card === 'glass-card' ? 'rgba(255,255,255,0.09)' : th.cardBg;
-    card.style.backdropFilter = state.card === 'glass-card' ? 'blur(12px)' : 'none';
-    card.style.color = state.card === 'glass-card' ? th.fg : th.cardFg;
-    card.style.borderRadius = state.card === 'torn-paper' ? '2px' : '12px';
-    card.style.border = state.card === 'neo-brutal' ? `3px solid ${th.acc1}` :
-      state.card === 'glass-card' ? '1px solid rgba(255,255,255,0.22)' : 'none';
-    card.style.borderLeft = state.card === 'minimal-line' ? `6px solid ${th.acc2}` : card.style.border;
-    card.style.boxShadow = state.card === 'torn-paper' ? `8px 8px 0 ${th.acc1}, 14px 14px 0 ${th.acc2}` :
-      state.card === 'neo-brutal' ? `8px 8px 0 ${th.acc2}` : '0 14px 30px rgba(0,0,0,0.25)';
+    const showWords = cs === 'hormozi-bounce' ? WORDS.slice(Math.floor(wIdx / 2) * 2, Math.floor(wIdx / 2) * 2 + 2) : WORDS;
+    const offset = cs === 'hormozi-bounce' ? Math.floor(wIdx / 2) * 2 : 0;
 
-    kicker.style.color = th.acc1;
-    title.style.fontFamily = fn.display;
-    sticker.style.background = th.acc2;
-    sticker.style.color = '#0b1019';
-    sticker.style.fontFamily = fn.body;
+    box.innerHTML = showWords.map((w, i) => {
+      const realI = i + offset;
+      const act = realI === wIdx;
+      let s = '';
+      if (cs === 'paper-pill') s = `color:${act ? '#c6ff3d' : '#f4efe4'};transform:${act ? 'scale(1.12)' : 'scale(1)'}`;
+      else if (cs === 'hormozi-bounce') s = `color:${act ? '#c6ff3d' : '#ffffff'};text-shadow:0 3px 0 #000;transform:${act ? 'scale(1.22)' : 'scale(0.95)'}`;
+      else if (cs === 'karaoke-glow') s = `color:${act ? acc2 : '#ffffff'};text-shadow:${act ? `0 0 14px ${acc2}` : '0 2px 4px rgba(0,0,0,0.6)'};transform:${act ? 'scale(1.15)' : 'scale(1)'}`;
+      else if (cs === 'box-pop') s = act ? `background:${acc2};color:#0b1019;transform:scale(1.12)` : `color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.6)`;
+      else if (cs === 'typewriter-bar') s = `color:${realI <= wIdx ? '#3fb950' : 'rgba(255,255,255,0.25)'}`;
+      else if (cs === 'netflix-clean') s = `color:${act ? '#fde047' : '#ffffff'}`;
+      else if (cs === 'kinetic-big') s = `color:${act ? acc : '#ffffff'};text-shadow:0 2px 8px rgba(0,0,0,0.5);transform:${act ? 'translateY(-4px) scale(1.18)' : 'scale(0.95)'}`;
+      return `<span class="cap-w" style="${s}">${w}</span>`;
+    }).join('') + (cs === 'typewriter-bar' ? `<span style="color:#3fb950">_</span>` : '');
+  }
 
-    updateCaptionDOM();
+  function replayScene() {
+    wIdx = 0;
+    renderStage();
+  }
 
-    document.getElementById('preset-output').textContent =
-      `Theme: ${state.theme} | Aspect: ${state.ratio} | Caption: ${state.caption} | Font: ${state.font} | Card: ${state.card}`;
+  function updatePresetText() {
+    document.getElementById('preset-code').textContent =
+      `Template: ${state.template} | Aspect: ${state.ratio} | Caption: ${state.caption} | Font: ${state.font} | Pace: ${state.pace}`;
   }
 
   function copyPreset() {
-    const txt = document.getElementById('preset-output').textContent;
-    navigator.clipboard.writeText(txt);
+    navigator.clipboard.writeText(document.getElementById('preset-code').textContent);
     const btn = document.getElementById('copy-btn');
-    btn.textContent = '✓ Copied! Paste in Antigravity chat';
+    btn.textContent = '✓ Copied! Paste in chat';
     setTimeout(() => { btn.textContent = 'Copy Preset for AI /grill-me'; }, 2000);
   }
 
   setInterval(() => {
-    wordIdx = (wordIdx + 1) % SAMPLE_WORDS.length;
-    updateCaptionDOM();
-  }, 550);
+    wIdx = (wIdx + 1) % WORDS.length;
+    renderCaptions();
+  }, 520);
 
-  renderAll();
+  renderSidebar();
+  renderStage();
+  updatePresetText();
 </script>
 </body>
 </html>
